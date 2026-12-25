@@ -1,5 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
+import { useSkin } from './skins';
 import { contextFor, VIEWPORTS } from './viewports';
+
+// The island skin. The winamp skin's rules are in winamp.spec.ts.
+test.beforeEach(async ({ page }) => {
+  await useSkin(page, 'island');
+});
 
 const PAGES = ['/', '/mix/sandbar-sunset-session'];
 

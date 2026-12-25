@@ -11,6 +11,16 @@ export function formatTime(seconds: number): string {
   return hours > 0 ? `${hours}:${String(minutes).padStart(2, '0')}:${secs}` : `${minutes}:${secs}`;
 }
 
+/**
+ * Winamp player clock: " 04:05", " 61:30", "-12:05". Minutes keep counting past an hour,
+ * and the first character is the sign (a space when counting up), so the width stays put.
+ */
+export function formatClock(seconds: number, negative = false): string {
+  const total = wholeSeconds(seconds);
+  const minutes = String(Math.floor(total / 60)).padStart(2, '0');
+  return `${negative ? '-' : ' '}${minutes}:${String(total % 60).padStart(2, '0')}`;
+}
+
 /** Friendly length for lists: "58 min", "1 h 02 min". */
 export function formatDuration(seconds: number): string {
   const minutes = Math.round(wholeSeconds(seconds) / 60);

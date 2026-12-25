@@ -26,7 +26,31 @@
   --sky-text: #0062c4; // links, timestamps
   --error-text: #a3261b;
 
+  // Winamp skin: a 90s desktop media player (components/_winamp-*.scss). The accent is the
+  // marker yellow, so both skins share a colour. Text pairs are checked like the ones above.
+  --winamp-desktop: #10162b; // wallpaper tint, page background
+  --winamp-face: #343850; // window body
+  --winamp-face-light: #5d6385; // bevel highlight
+  --winamp-face-dark: #14162a; // bevel shadow
+  --winamp-bar: #22253a; // title bars
+  --winamp-text: #eef0f8; // labels on the window face
+  --winamp-text-soft: #b4b9d2; // secondary labels
+  --winamp-lcd: #05080c; // display and list background
+  --winamp-lcd-text: #3df46b; // display text
+  --winamp-lcd-ghost: #133420; // unlit LCD segments (not text)
+  --winamp-lcd-bright: #ffffff; // the current mix in the playlist
+  --winamp-select: #1f3db5; // selected playlist row, current track
+  --winamp-accent: #f6c945; // title stripes, focus ring
+  --winamp-error: #ff8a7a;
+  --winamp-vis-bg: #05080c;
+  --winamp-vis-low: #3df46b;
+  --winamp-vis-mid: #f6c945;
+  --winamp-vis-high: #f2552e;
+  --winamp-vis-peak: #d7dbec;
+
   // Type
+  --font-pixel: 'Silkscreen', ui-monospace, 'Menlo', monospace; // winamp labels and titles
+  --font-lcd: 'VT323', ui-monospace, 'Menlo', monospace; // winamp display and lists
   --font-hand: 'Gochi Hand', 'Comic Sans MS', 'Chalkboard SE', cursive;
   --font-body: 'Nunito Variable', 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
 

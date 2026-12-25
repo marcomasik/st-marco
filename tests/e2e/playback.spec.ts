@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { useSkin } from './skins';
 
 declare global {
   interface Window {
@@ -27,7 +28,9 @@ async function waitUntilPlaying(page: Page, after = 0) {
     .toBe(true);
 }
 
+// Audio behaviour, driven through the island skin's controls (winamp.spec.ts has the winamp ones).
 test.beforeEach(async ({ page }) => {
+  await useSkin(page, 'island');
   await page.goto('/');
   await page.evaluate(() => localStorage.clear());
   await page.reload();

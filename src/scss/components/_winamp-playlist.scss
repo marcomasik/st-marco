@@ -1,0 +1,93 @@
+// Winamp skin: the playlist window (all mixes).
+body {
+  .winamp-playlist {
+    &__items {
+      padding: 2px 0;
+      list-style: none;
+      background: var(--winamp-lcd);
+      border: 2px solid;
+      border-color: var(--winamp-face-dark) var(--winamp-face-light) var(--winamp-face-light)
+        var(--winamp-face-dark);
+    }
+
+    &__item {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      color: var(--winamp-lcd-text);
+
+      &.is-current {
+        color: var(--winamp-lcd-bright);
+      }
+
+      &.is-selected {
+        background: var(--winamp-select);
+      }
+    }
+
+    &__play {
+      display: grid;
+      place-items: center;
+      min-height: 44px;
+      padding: 0;
+      color: inherit;
+      background: none;
+      border: 0;
+
+      &:focus-visible {
+        outline: 2px solid var(--winamp-accent);
+        outline-offset: -3px;
+      }
+    }
+
+    &__link {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding-right: 10px;
+      font-size: 1.375rem;
+      line-height: 1.1;
+      color: inherit;
+      text-decoration: none;
+
+      &:focus-visible {
+        outline: 2px solid var(--winamp-accent);
+        outline-offset: -3px;
+      }
+    }
+
+    &__number {
+      min-width: 2ch;
+      text-align: right;
+    }
+
+    &__title {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    &__footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 6px;
+      padding: 4px 10px;
+      font-size: 1.25rem;
+      color: var(--winamp-lcd-text);
+      background: var(--winamp-lcd);
+    }
+  }
+
+  @media (hover: hover) {
+    .winamp-playlist {
+      &__link:hover {
+        text-decoration: underline;
+      }
+
+      &__play:hover {
+        color: var(--winamp-accent);
+      }
+    }
+  }
+}

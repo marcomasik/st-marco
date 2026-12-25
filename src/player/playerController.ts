@@ -34,6 +34,11 @@ export interface PlayerController {
   next(): void;
   previous(): void;
   savedPosition(mixId: string): number | null;
+  /**
+   * The audio element's position right now, for animations (the store only updates about
+   * 4 times a second). Reading it never touches playback.
+   */
+  exactTime(): number;
 }
 
 export function createPlayerController(
@@ -163,6 +168,10 @@ export function createPlayerController(
 
     savedPosition(mixId) {
       return positions.read(mixId);
+    },
+
+    exactTime() {
+      return audio && loadedMixId ? audio.currentTime : store.getState().currentTime;
     },
 
     attach(element) {

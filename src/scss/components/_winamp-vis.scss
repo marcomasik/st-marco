@@ -1,0 +1,54 @@
+// Winamp skin: the big visualizer window. The canvas runs at half resolution (smooth scaling).
+body {
+  .winamp-vis {
+    &.is-max {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+        env(safe-area-inset-left);
+      border: 0;
+    }
+
+    &__screen {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      padding: 0;
+      background: var(--winamp-vis-bg);
+      border: 2px solid;
+      border-color: var(--winamp-face-dark) var(--winamp-face-light) var(--winamp-face-light)
+        var(--winamp-face-dark);
+
+      &:focus-visible {
+        outline: 2px solid var(--winamp-accent);
+        outline-offset: 2px;
+      }
+    }
+
+    &__canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    &__message {
+      position: absolute;
+      right: 0;
+      bottom: 10px;
+      left: 0;
+      font-family: var(--font-pixel);
+      font-size: 0.6875rem;
+      letter-spacing: 0.1em;
+      text-align: center;
+      color: var(--winamp-lcd-text);
+      pointer-events: none;
+    }
+  }
+}

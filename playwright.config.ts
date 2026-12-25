@@ -22,6 +22,7 @@ export default defineConfig({
     // A separate build with the demo mixes (tests/fixtures), served with its test audio.
     command: [
       'npm run media:test',
+      'node scripts/make-spectrum.mjs tests/fixtures/media/test-mix.mp3',
       'vite build --mode e2e --outDir dist-e2e --emptyOutDir',
       'mkdir -p dist-e2e/test-media',
       'cp tests/fixtures/media/* dist-e2e/test-media/',

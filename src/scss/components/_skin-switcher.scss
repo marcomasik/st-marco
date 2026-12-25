@@ -1,0 +1,78 @@
+// The skin switch at the bottom of both skins, dressed for each.
+body {
+  .skin-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    // Island: hand-drawn label, ink-outlined pills, the chosen one in marker yellow.
+    &.is-island {
+      gap: 8px;
+      font-family: var(--font-hand);
+      font-size: 1.25rem;
+      color: var(--ink-soft);
+    }
+
+    // Winamp: a little taskbar.
+    &.is-winamp {
+      padding: 4px 4px 4px 12px;
+      font-family: var(--font-pixel);
+      font-size: 0.75rem;
+      color: var(--winamp-text);
+      background: var(--winamp-face);
+      border: 2px solid;
+      border-color: var(--winamp-face-light) var(--winamp-face-dark) var(--winamp-face-dark)
+        var(--winamp-face-light);
+    }
+  }
+
+  .panel {
+    &__footer {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      padding: 28px 16px 0;
+    }
+  }
+
+  // Options carry the skin's modifier too.
+  .skin-switcher__option {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 14px;
+
+    &.is-island {
+      font-family: var(--font-hand);
+      font-size: 1.25rem;
+      color: var(--ink);
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+    }
+
+    &.is-island.is-active {
+      background: var(--marker-yellow);
+    }
+
+    &.is-winamp {
+      font-family: var(--font-pixel);
+      font-size: 0.75rem;
+      color: var(--winamp-text);
+      background: linear-gradient(var(--winamp-face-light), var(--winamp-face));
+      border: 2px solid;
+      border-color: var(--winamp-face-light) var(--winamp-face-dark) var(--winamp-face-dark)
+        var(--winamp-face-light);
+
+      &:focus-visible {
+        outline-color: var(--winamp-accent);
+      }
+    }
+
+    &.is-winamp.is-active {
+      color: var(--winamp-lcd-text);
+      background: var(--winamp-lcd);
+      border-color: var(--winamp-face-dark) var(--winamp-face-light) var(--winamp-face-light)
+        var(--winamp-face-dark);
+    }
+  }
+}

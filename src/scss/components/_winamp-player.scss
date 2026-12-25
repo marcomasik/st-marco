@@ -1,0 +1,251 @@
+// Winamp skin: the main player window (display, position bar, transport buttons).
+body {
+  .winamp-player {
+    &__display {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 8px 12px;
+      padding: 8px 10px;
+      color: var(--winamp-lcd-text);
+      background: var(--winamp-lcd);
+      border: 2px solid;
+      border-color: var(--winamp-face-dark) var(--winamp-face-light) var(--winamp-face-light)
+        var(--winamp-face-dark);
+    }
+
+    &__left {
+      display: grid;
+      grid-template-columns: 14px auto;
+      align-items: center;
+      gap: 4px 6px;
+    }
+
+    &__state {
+      display: grid;
+      place-items: center;
+      color: var(--winamp-lcd-text);
+    }
+
+    &__clock {
+      display: block;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0;
+      color: inherit;
+      background: none;
+      border: 0;
+
+      &:focus-visible {
+        outline: 2px solid var(--winamp-accent);
+        outline-offset: 2px;
+      }
+
+      // Paused: the clock blinks, like the real thing.
+      &.is-blinking {
+        animation: winamp-blink 1.2s steps(1) infinite;
+      }
+    }
+
+    &__right {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    &__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 12px;
+      font-size: 1.125rem;
+      line-height: 1.1;
+    }
+
+    &__field {
+      white-space: nowrap;
+
+      &.is-status {
+        color: var(--winamp-lcd-bright);
+      }
+    }
+
+    &__controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      margin-top: 2px;
+    }
+
+    &__transport {
+      display: grid;
+      flex: 1 1 250px;
+      grid-template-columns: repeat(5, minmax(44px, 1fr));
+      gap: 4px;
+    }
+
+    &__extras {
+      display: grid;
+      flex: 1 1 220px;
+      grid-template-columns: repeat(4, minmax(48px, 1fr));
+      gap: 4px;
+    }
+
+    &__error {
+      margin-top: 8px;
+      padding: 6px 10px;
+      font-size: 1.25rem;
+      color: var(--winamp-error);
+      background: var(--winamp-lcd);
+    }
+  }
+
+  .winamp-digits {
+    display: block;
+    height: 38px;
+    width: auto;
+
+    &__on {
+      fill: var(--winamp-lcd-text);
+    }
+
+    &__off {
+      fill: var(--winamp-lcd-ghost);
+    }
+  }
+
+  .mini-vis {
+    display: block;
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 44px;
+    padding: 0;
+    background: none;
+    border: 0;
+
+    &__canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 44px;
+      image-rendering: pixelated;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--winamp-accent);
+      outline-offset: 2px;
+    }
+  }
+
+  .winamp-marquee {
+    overflow: hidden;
+    font-size: 1.5rem;
+    line-height: 1.15;
+    white-space: nowrap;
+
+    &__track {
+      display: inline-flex;
+      animation: winamp-marquee calc(var(--marquee-chars, 40) * 0.2s) linear infinite;
+    }
+
+    &__text {
+      white-space: pre;
+    }
+  }
+
+  // Position bar: a sunken groove with a bevelled slider block. 44px tall for touch.
+  .winamp-seek {
+    display: block;
+    width: 100%;
+    height: 44px;
+    margin: 4px 0 2px;
+    background: transparent;
+    cursor: pointer;
+    appearance: none;
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.5;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--winamp-accent);
+      outline-offset: 0;
+    }
+
+    &::-webkit-slider-runnable-track {
+      height: 10px;
+      background: linear-gradient(
+        to right,
+        var(--winamp-lcd-ghost) calc(var(--progress, 0) * 100%),
+        var(--winamp-lcd) 0
+      );
+      border: 2px solid;
+      border-color: var(--winamp-face-dark) var(--winamp-face-light) var(--winamp-face-light)
+        var(--winamp-face-dark);
+    }
+
+    &::-webkit-slider-thumb {
+      width: 34px;
+      height: 20px;
+      margin-top: -7px;
+      background: linear-gradient(var(--winamp-text-soft), var(--winamp-face-light));
+      border: 2px solid;
+      border-color: var(--winamp-text) var(--winamp-face-dark) var(--winamp-face-dark)
+        var(--winamp-text);
+      appearance: none;
+    }
+
+    &::-moz-range-track {
+      height: 6px;
+      background: var(--winamp-lcd);
+      border: 2px solid var(--winamp-face-dark);
+    }
+
+    &::-moz-range-progress {
+      height: 6px;
+      background: var(--winamp-lcd-ghost);
+    }
+
+    &::-moz-range-thumb {
+      width: 30px;
+      height: 16px;
+      background: var(--winamp-text-soft);
+      border: 2px solid var(--winamp-face-dark);
+      border-radius: 0;
+    }
+  }
+
+  @keyframes winamp-marquee {
+    to {
+      translate: -50% 0;
+    }
+  }
+
+  @keyframes winamp-blink {
+    50% {
+      opacity: 0.25;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .winamp-marquee {
+      text-overflow: ellipsis;
+
+      &__track {
+        display: inline;
+        animation: none;
+      }
+
+      &__text.is-copy {
+        display: none;
+      }
+    }
+
+    .winamp-player {
+      &__clock.is-blinking {
+        animation: none;
+      }
+    }
+  }
+}

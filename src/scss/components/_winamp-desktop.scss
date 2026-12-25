@@ -1,0 +1,105 @@
+@use '../base/breakpoints' as bp;
+
+// Winamp skin: the page. The island photo (index.html) stays as the desktop wallpaper, tinted
+// and with faint scan lines; AppLayout puts `is-winamp-skin` on <html>.
+html.is-winamp-skin {
+  color-scheme: dark;
+  background: var(--winamp-desktop);
+}
+
+body {
+  .is-winamp-skin & {
+    background: var(--winamp-desktop);
+  }
+
+  .is-winamp-skin & .photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0 2px,
+        color-mix(in srgb, var(--winamp-desktop) 22%, transparent) 2px 3px
+      ),
+      color-mix(in srgb, var(--winamp-desktop) 38%, transparent);
+  }
+
+  .winamp {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    min-height: 100vh;
+    min-height: 100lvh;
+    padding: max(10px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+      max(14px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+    font-family: var(--font-lcd);
+    font-size: 1.25rem;
+    line-height: 1.2;
+    color: var(--winamp-text);
+
+    &__header {
+      width: min(100%, 300px);
+    }
+
+    &__home {
+      display: block;
+      min-height: 44px;
+      border-radius: 4px;
+    }
+
+    &__desk {
+      display: flex;
+      flex: 1;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 16px;
+      width: 100%;
+    }
+
+    // Windows in a column dock onto each other, like the real thing.
+    &__column {
+      display: flex;
+      flex-direction: column;
+      width: min(100%, 560px);
+
+      &.is-side {
+        width: min(100%, 640px);
+      }
+    }
+
+    &__taskbar {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+  }
+
+  @media (min-width: bp.$tablet) {
+    .winamp {
+      gap: 20px;
+      padding-top: max(20px, env(safe-area-inset-top));
+
+      &__header {
+        width: 360px;
+      }
+    }
+  }
+
+  @media (min-width: bp.$winamp-wide) {
+    .winamp {
+      padding-top: 28px;
+
+      &__column {
+        width: 520px;
+
+        &.is-side {
+          width: min(640px, calc(100% - 520px - 16px));
+        }
+      }
+    }
+  }
+}

@@ -2,6 +2,8 @@
 
 Private website for St. Marco's DJ mixes (replaces Mixcloud). Main use: listening on an iPhone,
 also in the background (screen locked, Google Maps open). Audio reliability beats everything.
+Two skins, switched at the bottom of every page: **winamp** (default, a 90s desktop media
+player with a visualizer) and **island** (the photo with the hanging panel and boombox).
 Hosting: Netlify (`netlify.toml`), connected to the GitHub repo: a push to `main` builds and
 deploys, audio included (it is committed). Cloudflare R2/Access from the original Phase 3 plan
 are not built.
@@ -18,7 +20,8 @@ are not built.
 - Vitest (node environment, storage and clock injected) for logic. Playwright for e2e and
   screenshots: project `chrome` uses the installed Google Chrome, project `webkit` stands in
   for iPhone Safari.
-- sharp (image script), roughjs (hand-drawn borders), fonts self-hosted via @fontsource.
+- sharp (image script), roughjs (hand-drawn borders), fonts self-hosted via @fontsource
+  (Gochi Hand and Nunito for island; Silkscreen and VT323 for winamp).
 
 ## Commands
 
@@ -33,6 +36,10 @@ are not built.
   `public/img/island.jpg`. Crops are constants at the top of `scripts/make-images.mjs`.
 - `npm run media:test`: generates the 61:30 synthetic test mix for Playwright
   (`tests/fixtures/media/`, needs ffmpeg). Its marker times match the demo tracklists.
+- `npm run spectrum`: writes the visualizer data (`public/mixes/<audio name>.spectrum`, about
+  1.4 MB per hour) for every mix in `mixes.json`, skipping files newer than their audio
+  (`-- --force` rebuilds; needs ffmpeg, about 10 s per mix). Format and tuning constants at
+  the top of `scripts/make-spectrum.mjs`.
 - Deploy: push to `main` (Netlify builds from git). Fallbacks: `npm run deploy` /
   `npm run deploy:preview` build locally and upload (production / draft URL; needs
   `netlify login` and a linked site), or drag `dist/` onto the project's Deploys page.
@@ -42,7 +49,9 @@ are not built.
 
 - `index.html`: also holds the static background photo (`.photo`, `#photo-frame`).
 - `src/main.tsx`: `PlayerProvider` wraps `RouterProvider`; fonts and SCSS are imported here.
-- `src/app/`: router and `AppLayout` (the scene around every page).
+- `src/app/`: router; `AppLayout` picks the skin: `IslandLayout` (the scene around every page,
+  renders `<Outlet />`) or `WinampLayout` (reads the route with `useMatch` and shows windows
+  instead of the pages).
 - `src/pages/`: `MixListPage` (`/`), `MixDetailPage` (`/mix/:slug`), `NotFoundPage`.
 - `src/components/`: UI components, one SCSS partial each in `src/scss/components/`.
   Scene: `PhotoDoodles`, `PalmFrond`, `HangingPanel`, `PanelHeader`, `Wordmark`, `Boombox`.
@@ -54,10 +63,20 @@ are not built.
 - `src/player/`: `PlayerProvider` (renders the audio element), `playerController` (all audio
   logic), `playerStore`, `positionStorage`, `mediaSession`, `tracklist`, `format`, hooks in
   `usePlayer.ts`. Unit tests sit next to the modules (`*.test.ts`).
+- `src/components/winamp/`: the winamp skin's windows (`WinampWindow`, `WinampPlayer`,
+  `WinampPlaylist`, `WinampMixInfo`, `WinampVisWindow`, `WinampNotFound`), `MiniVisualizer`,
+  `WinampDigits` (seven-segment clock), `WinampMarquee`, `WinampIcons`. `SkinSwitcher` is shared.
+- `src/skins/`: `preferences.ts` (skin and winamp settings in localStorage, try/catch like
+  `positionStorage`), hooks `useSkin`, `useWinampPreference`, `useMediaQuery`.
+- `src/visualizer/`: `spectrum.ts` (file format, sampling), `bars.ts` (analyser physics),
+  `draw.ts` (mini canvas and the big window's presets), `useSpectrum`, `useAnimationLoop`.
 - `src/data/`: `mixes.json`, types, validator, URL resolution.
-- `scripts/`: `make-images.mjs`, `setup-dev-media.mjs`, `draw-placeholders.mjs`.
-- `tests/e2e/`: Playwright specs: `playback` (audio behaviour), `layout` (rules at 360, 390,
-  768, 1280, 1920), `screenshots` (`@screenshots`, run via `npm run screenshots`).
+- `scripts/`: `make-images.mjs`, `make-spectrum.mjs`, `setup-test-media.mjs`,
+  `draw-placeholders.mjs`, `trace-drawing.mjs`.
+- `tests/e2e/`: Playwright specs: `playback` (audio behaviour), `layout` (island rules at 360,
+  390, 768, 1280, 1920), `winamp` (winamp rules, skin switch, controls, visualizer),
+  `screenshots` (`@screenshots`, both skins, run via `npm run screenshots`). `skins.ts` pins a
+  spec to a skin.
 
 ## Player rules
 
@@ -73,6 +92,11 @@ are not built.
 - Components read state with `usePlayerState(selector)`. Selectors return primitives or
   stable references, so time updates only re-render what shows the time.
 - List order (newest first) is the next/previous order.
+- Switching skins only swaps what is drawn; the audio keeps playing.
+- Visualizers never analyse the audio live (that needs Web Audio). They read the precomputed
+  `.spectrum` file next to the audio at `player.exactTime()`, and draw with
+  `requestAnimationFrame` only (paused by the browser in the background). No spectrum file:
+  no visualizer, playback is unaffected. Downloaded only while the winamp skin shows one.
 
 ## Data
 
@@ -89,7 +113,8 @@ are not built.
   from 50 MB; a bigger file needs Git LFS or `npm run deploy`). The synthetic test MP3
   (`tests/fixtures/media/*.mp3`) stays gitignored. A new mix: drop the file in
   `public/mixes/`, add an entry (date and duration from `ffprobe`, duration rounded down),
-  `npm run check`, then commit audio and `mixes.json` together and push.
+  `npm run spectrum`, `npm run check`, then commit the audio, its `.spectrum` file and
+  `mixes.json` together and push.
 - Search engines: `robots.txt` disallows all, plus `noindex` meta and `X-Robots-Tag`.
 
 ## Design rules
@@ -124,6 +149,22 @@ They must read as one thing: shared palette, doodles crossing from paper onto th
 - No em dashes in any UI text, including mixes.json (tested).
 - Tap targets at least 44px (tested). Buttons are real `<button>` elements with a visible
   focus state.
+
+### Winamp skin
+
+Rules above are for the island skin; the winamp skin follows these instead.
+
+- Concept: a 90s desktop media player (original design, no real product's logo or bitmaps)
+  on the island photo as desktop wallpaper (tinted, scan lines). Marco's wordmark on top.
+- Palette: `--winamp-*` tokens in `_tokens.scss`, checked in `designRules.test.ts` like the
+  island ones. The accent is the marker yellow. Canvas colours are read from the tokens.
+- Type: Silkscreen (`--font-pixel`) for title bars, labels and buttons; VT323 (`--font-lcd`)
+  for the display and the lists; Nunito for descriptions.
+- Windows dock in one column (phones, tablets) or two from `$winamp-wide` (1060px, also
+  `TWO_COLUMNS` in `WinampLayout.tsx`). They never overlap (tested).
+- Bevelled controls are still at least 44px; title bar buttons have a small face in a 44px
+  tap area. With reduced motion the marquee and clock blink stop and the visualizers start
+  switched off (a tap turns them on).
 
 ### Replaceable illustrations
 

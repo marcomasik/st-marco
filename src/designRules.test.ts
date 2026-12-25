@@ -39,6 +39,19 @@ const TEXT_PAIRS: [string, string][] = [
   ['sky-text', 'paper'],
   ['sky-text', 'paper-shade'],
   ['error-text', 'paper'],
+  // Winamp skin
+  ['winamp-text', 'winamp-face'],
+  ['winamp-text', 'winamp-bar'],
+  ['winamp-text', 'winamp-face-light'],
+  ['winamp-text', 'winamp-desktop'],
+  ['winamp-text', 'winamp-lcd'],
+  ['winamp-text-soft', 'winamp-face'],
+  ['winamp-text-soft', 'winamp-bar'],
+  ['winamp-lcd-text', 'winamp-lcd'],
+  ['winamp-lcd-text', 'winamp-select'],
+  ['winamp-lcd-bright', 'winamp-lcd'],
+  ['winamp-lcd-bright', 'winamp-select'],
+  ['winamp-error', 'winamp-lcd'],
 ];
 
 describe('palette', () => {
@@ -55,6 +68,13 @@ describe('palette', () => {
   it('focus ring (--sky-text) stands out from the paper (3:1)', () => {
     expect(contrast(palette['sky-text']!, palette.paper!)).toBeGreaterThanOrEqual(3);
   });
+
+  it.each(['winamp-face', 'winamp-bar', 'winamp-lcd', 'winamp-desktop'])(
+    'winamp focus ring (--winamp-accent) stands out from %s (3:1)',
+    (background) => {
+      expect(contrast(palette['winamp-accent']!, palette[background]!)).toBeGreaterThanOrEqual(3);
+    },
+  );
 });
 
 function files(dir: string, pattern: RegExp): string[] {

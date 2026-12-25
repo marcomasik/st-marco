@@ -6,6 +6,8 @@ import { mixes } from './data/mixes';
 import { PlayerProvider } from './player/PlayerProvider';
 import '@fontsource/gochi-hand/latin-400.css';
 import '@fontsource-variable/nunito/wght.css';
+import '@fontsource/silkscreen/latin-400.css';
+import '@fontsource/vt323/latin-400.css';
 import './scss/style.scss';
 
 const root = document.getElementById('root');

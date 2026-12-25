@@ -1,0 +1,137 @@
+// Winamp skin: the mix info window (/mix/:slug), its tracklist, and the error dialog.
+body {
+  .winamp-info {
+    container: winamp-info / inline-size;
+
+    &__head {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr);
+      align-items: start;
+      gap: 12px;
+    }
+
+    &__cover {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      object-fit: cover;
+      background: var(--winamp-lcd);
+      border: 2px solid;
+      border-color: var(--winamp-face-dark) var(--winamp-face-light) var(--winamp-face-light)
+        var(--winamp-face-dark);
+    }
+
+    &__title {
+      font-family: var(--font-pixel);
+      font-size: 1.0625rem;
+      line-height: 1.35;
+      color: var(--winamp-text);
+    }
+
+    &__meta {
+      margin: 4px 0 10px;
+      font-size: 1.25rem;
+      color: var(--winamp-text-soft);
+    }
+
+    &__description {
+      margin-top: 12px;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--winamp-text);
+    }
+  }
+
+  .winamp-tracks {
+    &__heading {
+      margin: 16px 0 6px;
+      font-family: var(--font-pixel);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--winamp-text-soft);
+    }
+
+    &__items {
+      padding: 2px 0;
+      list-style: none;
+      background: var(--winamp-lcd);
+      border: 2px solid;
+      border-color: var(--winamp-face-dark) var(--winamp-face-light) var(--winamp-face-light)
+        var(--winamp-face-dark);
+    }
+
+    &__item {
+      color: var(--winamp-lcd-text);
+
+      &.is-current {
+        color: var(--winamp-lcd-bright);
+        background: var(--winamp-select);
+      }
+    }
+
+    &__button {
+      display: grid;
+      grid-template-columns: 5ch minmax(0, 1fr);
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 44px;
+      padding: 4px 10px;
+      font-family: var(--font-lcd);
+      font-size: 1.3125rem;
+      line-height: 1.1;
+      text-align: left;
+      color: inherit;
+      background: none;
+      border: 0;
+
+      &:focus-visible {
+        outline: 2px solid var(--winamp-accent);
+        outline-offset: -3px;
+      }
+    }
+
+    &__time {
+      text-align: right;
+    }
+  }
+
+  .winamp-error {
+    align-self: center;
+    max-width: 420px;
+
+    &__title {
+      font-family: var(--font-pixel);
+      font-size: 1rem;
+      line-height: 1.3;
+    }
+
+    &__text {
+      margin: 8px 0 14px;
+      font-size: 1.375rem;
+    }
+  }
+
+  @container winamp-info (min-width: 420px) {
+    .winamp-info {
+      &__head {
+        grid-template-columns: 140px minmax(0, 1fr);
+        gap: 16px;
+      }
+
+      &__title {
+        font-size: 1.25rem;
+      }
+    }
+  }
+
+  @media (hover: hover) {
+    .winamp-tracks {
+      &__button:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}

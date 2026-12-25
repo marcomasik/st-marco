@@ -15,6 +15,7 @@ coverage/
 
 # Audio 
 tests/fixtures/media/*.mp3
+tests/fixtures/media/*.spectrum
 docs/*.mp3
 docs/*.wav
 docs/*.m4a

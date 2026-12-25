@@ -1,0 +1,165 @@
+// Winamp skin: window frame, title bar and the shared bevelled button.
+body {
+  .winamp-window {
+    position: relative;
+    width: 100%;
+    background: var(--winamp-face);
+    border: 2px solid;
+    border-color: var(--winamp-face-light) var(--winamp-face-dark) var(--winamp-face-dark)
+      var(--winamp-face-light);
+    box-shadow:
+      0 0 0 1px var(--winamp-face-dark),
+      0 12px 28px color-mix(in srgb, var(--winamp-desktop) 55%, transparent);
+
+    &__bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding-left: 10px;
+      background: var(--winamp-bar);
+    }
+
+    &__stripes {
+      flex: 1;
+      min-width: 12px;
+      height: 9px;
+      background: repeating-linear-gradient(
+        to bottom,
+        var(--winamp-accent) 0 1px,
+        transparent 1px 3px
+      );
+      opacity: 0.75;
+
+      &:last-of-type {
+        margin-right: 6px;
+      }
+    }
+
+    &__title {
+      overflow: hidden;
+      max-width: 72%;
+      font-family: var(--font-pixel);
+      font-size: 0.8125rem;
+      line-height: 1;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      color: var(--winamp-text);
+    }
+
+    &__actions {
+      display: flex;
+    }
+
+    &__button {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--winamp-text);
+
+      &:focus-visible {
+        outline: 2px solid var(--winamp-accent);
+        outline-offset: -4px;
+      }
+
+      &[aria-pressed='true'] {
+        color: var(--winamp-lcd-text);
+      }
+    }
+
+    &__button-face {
+      display: grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      background: var(--winamp-face);
+      border: 1px solid;
+      border-color: var(--winamp-face-light) var(--winamp-face-dark) var(--winamp-face-dark)
+        var(--winamp-face-light);
+    }
+
+    &__body {
+      padding: 8px;
+    }
+  }
+
+  .winamp-icon {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+  }
+
+  // Bevelled push button: transport keys, toggles, "OK".
+  .winamp-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 10px;
+    font-family: var(--font-pixel);
+    font-size: 0.75rem;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    color: var(--winamp-text);
+    text-decoration: none;
+    background: linear-gradient(var(--winamp-face-light), var(--winamp-face));
+    border: 2px solid;
+    border-color: var(--winamp-face-light) var(--winamp-face-dark) var(--winamp-face-dark)
+      var(--winamp-face-light);
+    border-radius: 0;
+
+    &:active:not(:disabled) {
+      background: var(--winamp-face);
+      border-color: var(--winamp-face-dark) var(--winamp-face-light) var(--winamp-face-light)
+        var(--winamp-face-dark);
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.45;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--winamp-accent);
+      outline-offset: 2px;
+    }
+
+    // Toggles that are on look pressed in, with a lit label.
+    &[aria-pressed='true'] {
+      color: var(--winamp-lcd-text);
+      background: var(--winamp-lcd);
+      border-color: var(--winamp-face-dark) var(--winamp-face-light) var(--winamp-face-light)
+        var(--winamp-face-dark);
+    }
+
+    &.is-text {
+      min-width: 52px;
+    }
+
+    &.is-wide {
+      min-width: 128px;
+      padding: 0 16px;
+    }
+  }
+
+  @media (hover: hover) {
+    .winamp-button {
+      &:hover:not(:disabled) {
+        filter: brightness(1.15);
+      }
+    }
+
+    .winamp-window {
+      &__button:hover {
+        color: var(--winamp-accent);
+      }
+    }
+  }
+}

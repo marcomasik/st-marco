@@ -27,3 +27,15 @@ h3 {
   outline: 3px solid var(--sky-text);
   outline-offset: 3px;
 }
+
+body {
+  // Text for screen readers only.
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

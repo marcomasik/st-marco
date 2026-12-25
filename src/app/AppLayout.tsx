@@ -1,27 +1,25 @@
-import { Outlet, ScrollRestoration } from 'react-router';
-import { Boombox } from '../components/Boombox';
-import { HangingPanel } from '../components/HangingPanel';
-import { PalmFrond } from '../components/PalmFrond';
-import { PanelHeader } from '../components/PanelHeader';
-import { PhotoDoodles } from '../components/PhotoDoodles';
+import { useLayoutEffect } from 'react';
+import { ScrollRestoration } from 'react-router';
+import { useSkin } from '../skins/usePreferences';
+import { IslandLayout } from './IslandLayout';
+import { WinampLayout } from './WinampLayout';
 
 /**
- * The scene around every page, back to front: the fixed photo (index.html) with its doodles, the palm
- * frond, the hanging panel with the page content, and the boombox player in front.
+ * Every page, in the chosen skin (src/skins/preferences.ts). Switching skins only swaps
+ * what is drawn: the audio element lives in PlayerProvider, outside the router.
  */
 export function AppLayout() {
+  const skin = useSkin();
+
+  // `is-winamp-skin` on <html> dims the photo into a desktop wallpaper (_winamp-desktop.scss).
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle('is-winamp-skin', skin === 'winamp');
+  }, [skin]);
+
   return (
-    <div className="scene">
-      <PhotoDoodles />
-      <PalmFrond />
-      <HangingPanel>
-        <PanelHeader />
-        <main className="panel__content">
-          <Outlet />
-        </main>
-      </HangingPanel>
-      <Boombox />
+    <>
+      {skin === 'winamp' ? <WinampLayout /> : <IslandLayout />}
       <ScrollRestoration />
-    </div>
+    </>
   );
 }

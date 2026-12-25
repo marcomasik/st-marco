@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { describeTime, formatDate, formatDuration, formatTime } from './format';
+import { describeTime, formatClock, formatDate, formatDuration, formatTime } from './format';
 
 describe('formatTime', () => {
   it('formats minutes and hours', () => {
@@ -13,6 +13,16 @@ describe('formatTime', () => {
     expect(formatTime(Number.NaN)).toBe('0:00');
     expect(formatTime(-3)).toBe('0:00');
     expect(formatTime(Number.POSITIVE_INFINITY)).toBe('0:00');
+  });
+});
+
+describe('formatClock', () => {
+  it('keeps counting minutes past an hour and keeps its width', () => {
+    expect(formatClock(0)).toBe(' 00:00');
+    expect(formatClock(245)).toBe(' 04:05');
+    expect(formatClock(3690)).toBe(' 61:30');
+    expect(formatClock(725, true)).toBe('-12:05');
+    expect(formatClock(Number.NaN)).toBe(' 00:00');
   });
 });
 

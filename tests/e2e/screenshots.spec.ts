@@ -1,4 +1,5 @@
 import { test, type Page } from '@playwright/test';
+import { useSkin } from './skins';
 import { contextFor, VIEWPORTS } from './viewports';
 
 // `npm run screenshots` writes screenshots/<browser>-<width>-<view>.png (gitignored).
@@ -29,6 +30,7 @@ for (const viewport of VIEWPORTS) {
     test.use(contextFor(viewport));
 
     test('list, detail and playing', async ({ page }, info) => {
+      await useSkin(page, 'island');
       const shot = (view: string) =>
         page.screenshot({ path: `screenshots/${info.project.name}-${viewport.name}-${view}.png` });
 
@@ -50,6 +52,28 @@ for (const viewport of VIEWPORTS) {
         document.querySelector('.mix-detail')?.scrollIntoView({ block: 'start' }),
       );
       await page.waitForTimeout(200);
+      await shot('detail');
+    });
+
+    test('winamp skin: list and playing detail', async ({ page }, info) => {
+      await useSkin(page, 'winamp');
+      const shot = (view: string) =>
+        page.screenshot({
+          path: `screenshots/${info.project.name}-${viewport.name}-winamp-${view}.png`,
+          fullPage: true,
+        });
+
+      await open(page, '/');
+      await shot('list');
+
+      // Reduced motion starts the visualizers switched off; switch them on for the shot.
+      await page.evaluate(() =>
+        localStorage.setItem('stmarco:winamp:v1', '{"visOpen":true,"miniVis":"bars"}'),
+      );
+      await page.goto('/mix/sandbar-sunset-session');
+      await page.getByRole('button', { name: /^Play from 18:00/ }).click();
+      await waitForPlayback(page);
+      await page.waitForTimeout(1200);
       await shot('detail');
     });
   });
