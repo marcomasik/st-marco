@@ -2,8 +2,9 @@
 
 Private website for St. Marco's DJ mixes (replaces Mixcloud). Main use: listening on an iPhone,
 also in the background (screen locked, Google Maps open). Audio reliability beats everything.
-Hosting: Netlify (`netlify.toml`), deployed from this Mac with `npm run deploy`; the audio is
-uploaded with the site. Cloudflare R2/Access from the original Phase 3 plan are not built.
+Hosting: Netlify (`netlify.toml`), connected to the GitHub repo: a push to `main` builds and
+deploys, audio included (it is committed). Cloudflare R2/Access from the original Phase 3 plan
+are not built.
 
 ## Stack
 
@@ -32,9 +33,10 @@ uploaded with the site. Cloudflare R2/Access from the original Phase 3 plan are 
   `public/img/island.jpg`. Crops are constants at the top of `scripts/make-images.mjs`.
 - `npm run media:test`: generates the 61:30 synthetic test mix for Playwright
   (`tests/fixtures/media/`, needs ffmpeg). Its marker times match the demo tracklists.
-- `npm run deploy` / `npm run deploy:preview`: build locally and upload to Netlify
-  (production / draft URL). Needs `netlify login` and a linked site. Or drag `dist/` onto
-  the project's Deploys page. Redirects/headers: `public/_redirects`, `public/_headers`.
+- Deploy: push to `main` (Netlify builds from git). Fallbacks: `npm run deploy` /
+  `npm run deploy:preview` build locally and upload (production / draft URL; needs
+  `netlify login` and a linked site), or drag `dist/` onto the project's Deploys page.
+  Redirects/headers: `public/_redirects`, `public/_headers`.
 
 ## Structure
 
@@ -83,8 +85,11 @@ uploaded with the site. Cloudflare R2/Access from the original Phase 3 plan are 
 - `audioUrl` and `cover`: relative keys resolve against `VITE_MEDIA_BASE_URL` (default
   `/mixes`, i.e. `public/mixes/`, which is how Netlify serves them); absolute URLs and
   root-relative paths (`/img/...`) pass through.
-- Audio never goes into the repo: `public/mixes/` and `tests/fixtures/media/*.mp3` are
-  gitignored. A new mix: drop the file in `public/mixes/`, add an entry, `npm run deploy`.
+- Real mixes are committed in `public/mixes/` (GitHub: 100 MB hard limit per file, warning
+  from 50 MB; a bigger file needs Git LFS or `npm run deploy`). The synthetic test MP3
+  (`tests/fixtures/media/*.mp3`) stays gitignored. A new mix: drop the file in
+  `public/mixes/`, add an entry (date and duration from `ffprobe`, duration rounded down),
+  `npm run check`, then commit audio and `mixes.json` together and push.
 - Search engines: `robots.txt` disallows all, plus `noindex` meta and `X-Robots-Tag`.
 
 ## Design rules

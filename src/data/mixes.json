@@ -1,5 +1,21 @@
 [
   {
+    "id": "sm-005",
+    "slug": "new-mix-5-christmas-special-drum-n-bass",
+    "title": "New Mix 5 Christmas Special Drum n Bass",
+    "date": "2026-12-21",
+    "durationSeconds": 3136,
+    "audioUrl": "New_Mix_5_christmas_special_drum_n_bass.m4a"
+  },
+  {
+    "id": "sm-004",
+    "slug": "new-mix-4-christmas-special",
+    "title": "New Mix 4 Christmas Special",
+    "date": "2026-12-12",
+    "durationSeconds": 3514,
+    "audioUrl": "New_Mix_4_christmas_special.m4a"
+  },
+  {
     "id": "sm-003",
     "slug": "new-mix-3",
     "title": "New Mix 3",

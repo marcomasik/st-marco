@@ -1,6 +1,6 @@
 # Netlify. Redirects and headers live in public/_redirects and public/_headers, so they work
-# for drag-and-drop deploys of dist/ as well as `npm run deploy` (CLI).
-# The audio in public/mixes/ is gitignored, so deploy from this Mac, not from a git build.
+# for git deploys, drag-and-drop deploys of dist/ and `npm run deploy` (CLI) alike.
+# The audio in public/mixes/ is committed, so a push to main builds and deploys everything.
 
 [build]
   command = "npm run build"
